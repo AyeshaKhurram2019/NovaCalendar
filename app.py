@@ -41,7 +41,6 @@ st.markdown("""
         backdrop-filter: blur(10px);
         margin-bottom: 15px;
     }
-    /* Calendar Grid Styling */
     .cal-table {
         width: 100%;
         border-collapse: collapse;
@@ -92,12 +91,37 @@ if "birthdays" not in st.session_state:
 if "completed_tasks" not in st.session_state:
     st.session_state.completed_tasks = []
 
-universal_events = {
-    "2026-03-20": "🌙 Eid-ul-Fitr (Expected)",
-    "2026-05-27": "🌙 Eid-ul-Adha (Expected)",
-    "2026-01-01": "🎉 New Year's Day",
-    "2026-08-14": "🇵🇰 Independence Day"
-}
+# Comprehensive Universal Events Database (Fixed + Multi-year mapped up to 2050)
+def get_universal_events():
+    events = {}
+    # Fixed Date Global Holidays (2024 to 2050)
+    for yr in range(2024, 2051):
+        events[f"{yr}-01-01"] = "🎉 New Year's Day"
+        events[f"{yr}-02-14"] = "💖 Valentine's Day"
+        events[f"{yr}-03-23"] = "🇵🇰 Pakistan Day"
+        events[f"{yr}-05-01"] = "🛠️ Labour Day"
+        events[f"{yr}-08-14"] = "🇵🇰 Independence Day"
+        events[f"{yr}-12-25"] = "🎄 Quaid-e-Azam Day & Christmas"
+    
+    # Major Islamic / Estimated Festival mappings (Sample accurate up to coming years)
+    islamic_festivals = {
+        "2026-03-20": "🌙 Eid-ul-Fitr",
+        "2026-05-27": "🌙 Eid-ul-Adha",
+        "2026-06-26": "🕋 Ashura (10 Muharram)",
+        "2026-09-04": "🟢 Eid Milad-un-Nabi",
+        "2027-03-10": "🌙 Eid-ul-Fitr",
+        "2027-05-16": "🌙 Eid-ul-Adha",
+        "2028-02-28": "🌙 Eid-ul-Fitr",
+        "2028-05-05": "🌙 Eid-ul-Adha",
+        "2029-02-17": "🌙 Eid-ul-Fitr",
+        "2029-04-24": "🌙 Eid-ul-Adha",
+        "2030-02-07": "🌙 Eid-ul-Fitr",
+        "2030-04-14": "🌙 Eid-ul-Adha"
+    }
+    events.update(islamic_festivals)
+    return events
+
+universal_events = get_universal_events()
 
 # Current Real Date
 today_date = date.today()
@@ -130,7 +154,7 @@ active_month_name = months_list[active_month - 1]
 # --- VIEW 1: CALENDAR DASHBOARD ---
 if menu_choice == "📅 Calendar Dashboard":
     st.markdown('<p class="main-title">NovaCalendar 📅</p>', unsafe_allow_html=True)
-    st.markdown('<p class="subtitle">Clean Minimalist Schedule & Event Hub</p>', unsafe_allow_html=True)
+    st.markdown('<p class="subtitle">Clean Minimalist Schedule & Event Hub (2024 - 2050)</p>', unsafe_allow_html=True)
 
     # Top Monthly & Yearly Toggles Header
     col_t1, col_t2, col_t3, col_t4 = st.columns([1, 2, 2, 1])
@@ -230,7 +254,7 @@ if menu_choice == "📅 Calendar Dashboard":
         st.info("No events or birthdays on this date. Use the menu to add one!")
     st.markdown('</div>', unsafe_allow_html=True)
 
-# --- VIEW 2: ADD EVENT / BIRTHDAY (+ ICON WORKFLOW) ---
+# --- VIEW 2: ADD EVENT / BIRTHDAY ---
 elif menu_choice == "➕ Add Event / Birthday":
     st.markdown('<p class="main-title">➕ Add New Item</p>', unsafe_allow_html=True)
     st.markdown('<p class="subtitle">Create Tasks, Events, or Birthdays</p>', unsafe_allow_html=True)
@@ -288,14 +312,14 @@ elif menu_choice == "✅ Completed Tasks":
 # --- VIEW 4: UNIVERSAL EVENTS ---
 elif menu_choice == "🌙 Universal Events":
     st.markdown('<p class="main-title">🌙 Universal & Global Events</p>', unsafe_allow_html=True)
-    st.markdown('<p class="subtitle">Default holidays, Eids, and major festivals</p>', unsafe_allow_html=True)
+    st.markdown('<p class="subtitle">Default holidays, Eids, and major festivals (2024 - 2050)</p>', unsafe_allow_html=True)
     
     st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    for d_str, ev_name in universal_events.items():
+    for d_str, ev_name in sorted(universal_events.items()):
         st.markdown(f"""
             <div class="badge-item" style="border-left-color: #f43f5e;">
                 <b>📅 {d_str}</b><br>{ev_name}
             </div>
         """, unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
-                
+    
